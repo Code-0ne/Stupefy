@@ -1,4 +1,5 @@
 import type { Command } from "commander";
+import { registerInitCommand } from "./init.js";
 
 /**
  * Registers all CLI subcommands on the root Commander program.
@@ -6,7 +7,7 @@ import type { Command } from "commander";
  * @param program - The root Commander program instance.
  */
 export function registerCommands(program: Command): void {
-  // Future commands such as init, build, and dev will be registered here.
+  registerInitCommand(program);
 
   program
     .command("*", { hidden: true })
